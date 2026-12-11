@@ -1,1 +1,1 @@
-![Muhammad Fasih - Software Developer](./profile-banner.svg?v=2)
+![Muhammad Fasih - Software Developer](./profile-banner-gold.svg)
