@@ -1,182 +1,232 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
   <defs>
+    <!-- Premium black background -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#040A19"/>
-      <stop offset="55%" stop-color="#0A1740"/>
-      <stop offset="100%" stop-color="#111044"/>
+      <stop offset="0%" stop-color="#101113"/>
+      <stop offset="55%" stop-color="#191919"/>
+      <stop offset="100%" stop-color="#090A0C"/>
     </linearGradient>
 
-    <linearGradient id="nameGradient" gradientUnits="userSpaceOnUse" x1="-400" y1="0" x2="250" y2="0">
-      <stop offset="0%" stop-color="#80BFFF"/>
-      <stop offset="35%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#62D8FF"/>
-      <stop offset="70%" stop-color="#A5CFFF"/>
-      <stop offset="100%" stop-color="#397BFF"/>
-      <animate attributeName="x1" values="-500;900" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="150;1550" dur="4s" repeatCount="indefinite"/>
+    <!-- Animated gold shimmer for name -->
+    <linearGradient id="goldName" gradientUnits="userSpaceOnUse"
+      x1="-400" y1="0" x2="250" y2="0">
+      <stop offset="0%" stop-color="#9B7135"/>
+      <stop offset="30%" stop-color="#D6B36C"/>
+      <stop offset="48%" stop-color="#FFF0BD"/>
+      <stop offset="58%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#D6B36C"/>
+      <stop offset="100%" stop-color="#8C642F"/>
+      <animate attributeName="x1" values="-500;1000" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="150;1650" dur="5s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#168BFF"/>
-      <stop offset="100%" stop-color="#8B5CFF"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#79562C"/>
+      <stop offset="50%" stop-color="#F0D18D"/>
+      <stop offset="100%" stop-color="#A77A3D"/>
     </linearGradient>
 
-    <filter id="shadow">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
+    <radialGradient id="ambient">
+      <stop offset="0%" stop-color="#C69B55" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#C69B55" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="goldGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <clipPath id="typingClip">
-  <rect x="85" y="211" width="0" height="38">
-    <animate attributeName="width"
-      values="0;510;510;0"
-      keyTimes="0;0.27;0.90;1"
-      dur="15s" repeatCount="indefinite"/>
-  </rect>
-</clipPath>
+    <clipPath id="oracleClip">
+      <rect x="85" y="201" width="0" height="30">
+        <animate attributeName="width"
+          values="0;0;510;510;0;0"
+          keyTimes="0;.03;.25;.83;.89;1"
+          dur="18s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
 
-<clipPath id="pythonClip">
-  <rect x="85" y="243" width="0" height="38">
-    <animate attributeName="width"
-      values="0;330;330;0"
-      keyTimes="0;0.43;0.90;1"
-      dur="15s" repeatCount="indefinite"/>
-  </rect>
-</clipPath>
+    <clipPath id="pythonClip">
+      <rect x="85" y="243" width="0" height="30">
+        <animate attributeName="width"
+          values="0;0;0;330;330;0;0"
+          keyTimes="0;.25;.27;.45;.83;.89;1"
+          dur="18s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
   </defs>
 
   <!-- Background -->
-  <rect width="1200" height="360" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
 
-  <path d="M0 290 L1200 70 M0 330 L1200 110 M0 250 L1200 30"
-        stroke="#2455A0" opacity=".13"/>
+  <ellipse cx="970" cy="170" rx="310" ry="250" fill="url(#ambient)"/>
 
-  <g fill="none" stroke="#287BFF" opacity=".14">
-    <path d="M0 40H1200 M0 90H1200 M0 140H1200 M0 190H1200 M0 240H1200 M0 290H1200"/>
-    <path d="M80 0V360 M160 0V360 M240 0V360 M320 0V360 M400 0V360 M480 0V360"/>
+  <!-- Subtle background texture -->
+  <g stroke="#B58A4C" stroke-width=".6" opacity=".10">
+    <path d="M0 45H1200 M0 90H1200 M0 135H1200 M0 180H1200 M0 225H1200 M0 270H1200 M0 315H1200"/>
+    <path d="M60 0V360 M120 0V360 M180 0V360 M240 0V360 M300 0V360"/>
   </g>
 
-  <!-- Ambient glow -->
-  <circle cx="1050" cy="65" r="110" fill="#245CFF" opacity=".08">
-    <animate attributeName="r" values="90;125;90" dur="6s" repeatCount="indefinite"/>
+  <!-- Decorative gold circuit board -->
+  <g fill="none" stroke="#B88B4A" stroke-width="1.5" opacity=".65">
+    <path d="M890 0V45H950V80"/>
+    <path d="M950 0V25H1000V75"/>
+    <path d="M1015 0V50H1050V95"/>
+    <path d="M1090 0V55H1060V100"/>
+    <path d="M1140 0V40H1100V80"/>
+    <path d="M1200 65H1150V110H1100"/>
+    <path d="M1200 130H1160V155H1110"/>
+    <path d="M1200 205H1150V185H1110"/>
+    <path d="M1200 275H1150V245H1100"/>
+    <path d="M1120 360V310H1080V270"/>
+    <path d="M1040 360V320H1010V285"/>
+    <path d="M960 360V315H980V280"/>
+    <path d="M890 300H930V270H970"/>
+    <path d="M870 240H920V220H970"/>
+  </g>
+
+  <!-- Circuit nodes -->
+  <g fill="#E4BD75" opacity=".9">
+    <circle cx="950" cy="80" r="3"/>
+    <circle cx="1000" cy="75" r="3"/>
+    <circle cx="1050" cy="95" r="3"/>
+    <circle cx="1060" cy="100" r="3"/>
+    <circle cx="1100" cy="80" r="3"/>
+    <circle cx="1110" cy="155" r="3"/>
+    <circle cx="1110" cy="185" r="3"/>
+    <circle cx="1100" cy="270" r="3"/>
+    <circle cx="980" cy="280" r="3"/>
+    <circle cx="970" cy="220" r="3"/>
+  </g>
+
+  <!-- Animated circuit pulses -->
+  <circle r="4" fill="#FFF0BD" filter="url(#goldGlow)">
+    <animateMotion dur="4s" repeatCount="indefinite"
+      path="M890 0V45H950V80"/>
+  </circle>
+  <circle r="4" fill="#FFF0BD" filter="url(#goldGlow)">
+    <animateMotion dur="5s" repeatCount="indefinite"
+      path="M1200 130H1160V155H1110"/>
+  </circle>
+  <circle r="4" fill="#FFF0BD" filter="url(#goldGlow)">
+    <animateMotion dur="4.5s" repeatCount="indefinite"
+      path="M1120 360V310H1080V270"/>
   </circle>
 
-  <circle cx="1100" cy="280" r="75" fill="#8B5CFF" opacity=".09">
-    <animate attributeName="r" values="65;90;65" dur="5s" repeatCount="indefinite"/>
-  </circle>
+  <!-- Left gold accent -->
+  <rect x="52" y="43" width="4" height="270" rx="2" fill="url(#gold)"/>
 
-  <!-- Left accent -->
-  <rect x="54" y="44" width="6" height="260" rx="3" fill="url(#glow)"/>
-
-  <text x="85" y="78" fill="#55D7FF"
-        font-family="monospace" font-size="15" letter-spacing="4">
+  <text x="82" y="72" fill="#D6B36C"
+    font-family="monospace" font-size="14" letter-spacing="4">
     DEVELOPER PROFILE // 001
   </text>
 
-  <!-- Animated Name -->
-  <text x="82" y="151"
-        fill="url(#nameGradient)"
-        font-family="Segoe UI, Arial, sans-serif"
-        font-size="53"
-        font-weight="800"
-        letter-spacing="2">
+  <!-- Name with animated shimmer -->
+  <text x="80" y="139" fill="url(#goldName)"
+    font-family="Segoe UI, Arial, sans-serif"
+    font-size="51" font-weight="800" letter-spacing="1.5">
     MUHAMMAD FASIH
   </text>
 
   <!-- Designation -->
-  <text x="85" y="193" fill="#62C8FF"
-        font-family="Arial, sans-serif"
-        font-size="25" font-weight="bold"
-        letter-spacing="5">
+  <text x="84" y="181" fill="#D8B574"
+    font-family="Arial, sans-serif"
+    font-size="23" font-weight="bold" letter-spacing="3.5">
     SOFTWARE DEVELOPER
   </text>
 
-  <!-- Typing animation: Oracle technologies -->
-  <text x="85" y="237"
-        fill="#B9D9FF"
-        font-family="monospace"
-        font-size="17"
-        clip-path="url(#typingClip)">
+  <!-- Gold divider -->
+  <path d="M84 194H590" stroke="url(#gold)" stroke-width="1.5" opacity=".8"/>
+
+  <!-- First typing line -->
+  <text x="85" y="225" fill="#E7D2A8"
+    font-family="monospace" font-size="17"
+    clip-path="url(#oracleClip)">
     Oracle Forms 6i | Reports 6i | SQL | PL/SQL
   </text>
 
-   <!-- First line: Oracle technologies typing -->
-  <text x="85" y="237"
-        fill="#B9D9FF"
-        font-family="monospace"
-        font-size="17"
-        clip-path="url(#typingClip)">
-    Oracle Forms 6i | Reports 6i | SQL | PL/SQL
-  </text>
-
-  <!-- Second line: Python typing -->
-  <text x="85" y="269"
-        fill="#B6C9EA"
-        font-family="monospace"
-        font-size="18"
-        clip-path="url(#pythonClip)">
+  <!-- Second typing line -->
+  <text x="85" y="267" fill="#D9BD8A"
+    font-family="monospace" font-size="18"
+    clip-path="url(#pythonClip)">
     Python | FastAPI | Agentic AI
   </text>
 
-  <!-- Online status -->
-  <rect x="85" y="291" width="180" height="30" rx="15"
-        fill="#12356B" stroke="#258BFF"/>
-
-  <circle cx="103" cy="306" r="5" fill="#42E6B0">
+  <!-- Typing cursor -->
+  <rect x="85" y="208" width="3" height="21" fill="#F2D69A">
     <animate attributeName="opacity"
-      values="1;.3;1" dur="1.5s" repeatCount="indefinite"/>
+      values="1;0;1" dur=".7s" repeatCount="indefinite"/>
+    <animate attributeName="x"
+      values="85;85;590;590;85"
+      keyTimes="0;.03;.25;.83;1"
+      dur="18s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Online status -->
+  <rect x="84" y="292" width="177" height="29"
+    rx="14" fill="#292116" stroke="#B88B4A"/>
+
+  <circle cx="102" cy="306" r="5" fill="#DDBB72">
+    <animate attributeName="opacity"
+      values="1;.35;1" dur="1.5s" repeatCount="indefinite"/>
   </circle>
 
-  <text x="117" y="311" fill="#D7EDFF"
-        font-family="monospace" font-size="12">
+  <text x="116" y="311" fill="#F1D9A9"
+    font-family="monospace" font-size="12" letter-spacing="1">
     SYSTEMS ONLINE
   </text>
 
-  <!-- SQL Terminal -->
-  <rect x="690" y="75" width="450" height="220"
-        rx="14" fill="#071329" stroke="#287BFF" stroke-width="1.5"/>
+  <!-- Database icon -->
+  <g transform="translate(1040 150)" fill="none"
+    stroke="#D4AD68" stroke-width="2" filter="url(#goldGlow)">
+    <ellipse cx="0" cy="-35" rx="34" ry="12"/>
+    <path d="M-34 -35V25 C-34 42 34 42 34 25V-35"/>
+    <path d="M-34 -5 C-34 12 34 12 34 -5"/>
+    <path d="M-34 12 C-34 29 34 29 34 12"/>
+    <ellipse cx="0" cy="25" rx="34" ry="12"/>
+  </g>
 
-  <rect x="690" y="75" width="450" height="37"
-        rx="14" fill="#12254C"/>
+  <!-- Terminal panel -->
+  <rect x="690" y="220" width="435" height="112"
+    rx="12" fill="#151411" stroke="#A98145" stroke-width="1.3"/>
 
-  <circle cx="711" cy="93" r="5" fill="#FF647C"/>
-  <circle cx="729" cy="93" r="5" fill="#FFD166"/>
-  <circle cx="747" cy="93" r="5" fill="#42E6B0"/>
+  <path d="M690 253H1125" stroke="#795C32" opacity=".8"/>
 
-  <text x="775" y="98" fill="#A9C8F5"
-        font-family="monospace" font-size="12">
+  <rect x="690" y="220" width="435" height="33"
+    rx="12" fill="#282116"/>
+
+  <circle cx="710" cy="236" r="4" fill="#C77E63"/>
+  <circle cx="726" cy="236" r="4" fill="#D9B86E"/>
+  <circle cx="742" cy="236" r="4" fill="#8FA77B"/>
+
+  <text x="765" y="240" fill="#D9BD8A"
+    font-family="monospace" font-size="11">
     ORACLE_SQL_TERMINAL
   </text>
 
-  <text x="718" y="143" fill="#6C9ACB" font-family="monospace" font-size="13">01</text>
-  <text x="750" y="143" fill="#64D9FF" font-family="monospace" font-size="14">SELECT * FROM EMPLOYEE;</text>
+  <text x="710" y="276" fill="#D9BD8A"
+    font-family="monospace" font-size="13">
+    SELECT * FROM EMPLOYEE;
+  </text>
 
-  <text x="718" y="180" fill="#6C9ACB" font-family="monospace" font-size="13">02</text>
-  <text x="750" y="180" fill="#A78BFA" font-family="monospace" font-size="14">SELECT DEPARTMENT, COUNT(*)</text>
+  <text x="710" y="298" fill="#E7C783"
+    font-family="monospace" font-size="13">
+    SELECT DEPARTMENT, COUNT(*)
+  </text>
 
-  <text x="718" y="217" fill="#6C9ACB" font-family="monospace" font-size="13">03</text>
-  <text x="750" y="217" fill="#64D9FF" font-family="monospace" font-size="14">FROM EMPLOYEE GROUP BY DEPT;</text>
-
-  <text x="718" y="258" fill="#42E6B0" font-family="monospace" font-size="13">
+  <text x="710" y="319" fill="#A9C89B"
+    font-family="monospace" font-size="12">
     QUERY STATUS: READY
   </text>
 
-  <rect x="750" y="274" width="9" height="17" fill="#55D7FF">
-    <animate attributeName="opacity"
-      values="1;0;1" dur="1s" repeatCount="indefinite"/>
-  </rect>
-
   <!-- Footer -->
-  <path d="M690 322H1140" stroke="url(#glow)"
-        stroke-width="2" filter="url(#shadow)"/>
+  <path d="M300 310H630" stroke="url(#gold)" stroke-width="1" opacity=".7"/>
 
-  <text x="690" y="347" fill="#91B7EA"
-        font-family="monospace"
-        font-size="13" letter-spacing="1.5">
+  <text x="300" y="335" fill="#C5A46D"
+    font-family="monospace" font-size="12" letter-spacing="1.5">
     DATABASE ENGINEERING • INTELLIGENT SYSTEMS
   </text>
 </svg>
