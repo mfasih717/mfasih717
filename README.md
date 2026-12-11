@@ -2,4 +2,4 @@
 
 ---
 
-![Animated Database Command Center](./database-command-center.svg)
+![Animated Database Command Center](./database-command-center.svg?v=3)
