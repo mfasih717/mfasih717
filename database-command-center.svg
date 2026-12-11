@@ -24,15 +24,22 @@
       </feMerge>
     </filter>
     <clipPath id="queryClip">
-      <rect x="390" y="176" width="0" height="35">
-        <animate attributeName="width" values="0;0;450;450;0" keyTimes="0;.08;.42;.88;1" dur="12s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
-    <clipPath id="queryClip2">
-      <rect x="390" y="220" width="0" height="35">
-        <animate attributeName="width" values="0;0;0;390;390;0" keyTimes="0;.42;.46;.75;.88;1" dur="12s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
+  <rect x="390" y="190" width="0" height="36">
+    <animate attributeName="width"
+      values="0;0;450;450;0"
+      keyTimes="0;.08;.42;.88;1"
+      dur="12s" repeatCount="indefinite"/>
+  </rect>
+</clipPath>
+
+<clipPath id="queryClip2">
+  <rect x="390" y="234" width="0" height="36">
+    <animate attributeName="width"
+      values="0;0;0;390;390;0"
+      keyTimes="0;.42;.46;.75;.88;1"
+      dur="12s" repeatCount="indefinite"/>
+  </rect>
+</clipPath>
   </defs>
 
   <!-- Background -->
