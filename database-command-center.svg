@@ -1,162 +1,177 @@
 
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#090b0d"/>
+    <stop offset=".55" stop-color="#191610"/>
+    <stop offset="1" stop-color="#08090a"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#98703b"/>
+    <stop offset=".5" stop-color="#f6d99b"/>
+    <stop offset="1" stop-color="#a77b40"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#211d17"/>
+    <stop offset="1" stop-color="#101214"/>
+  </linearGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
 
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#101113"/>
-      <stop offset=".55" stop-color="#191713"/>
-      <stop offset="1" stop-color="#08090A"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#896333"/>
-      <stop offset=".5" stop-color="#F3D69A"/>
-      <stop offset="1" stop-color="#A77B40"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#211D17"/>
-      <stop offset="1" stop-color="#111214"/>
-    </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="queryClip">
-  <rect x="390" y="190" width="0" height="36">
-    <animate attributeName="width"
-      values="0;0;450;450;0"
-      keyTimes="0;.08;.42;.88;1"
-      dur="12s" repeatCount="indefinite"/>
-  </rect>
-</clipPath>
+  <clipPath id="q1clip">
+    <rect x="375" y="166" width="0" height="30">
+      <animate attributeName="width" values="0;0;600;600;0" keyTimes="0;.03;.17;.37;.40" dur="22s" repeatCount="indefinite"/>
+    </rect>
+  </clipPath>
+  <clipPath id="q2clip">
+    <rect x="375" y="211" width="0" height="30">
+      <animate attributeName="width" values="0;0;0;600;600;0" keyTimes="0;.40;.44;.60;.80;1" dur="22s" repeatCount="indefinite"/>
+    </rect>
+  </clipPath>
+  <style>
+    .heading{font-family:Arial,sans-serif;font-size:17px;font-weight:bold;letter-spacing:2px;fill:#e8c98e}
+    .small{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.2px;fill:#95836a}
+    .body{font-family:Arial,sans-serif;font-size:12px;fill:#ddceb2}
+    .mono{font-family:Consolas,Monaco,monospace;font-size:14px;fill:#ead9b9}
+    .panel{fill:url(#panel);stroke:#8c693c;stroke-opacity:.7}
+    .green{fill:#a4c795}
+    .goldtext{fill:#e6bd79}
+    .pulse{animation:pulse 1.5s ease-in-out infinite}
+    .flow{stroke-dasharray:6 8;animation:flow 2s linear infinite}
+    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+    @keyframes flow{to{stroke-dashoffset:-28}}
+  </style>
+</defs>
 
-<clipPath id="queryClip2">
-  <rect x="390" y="234" width="0" height="36">
-    <animate attributeName="width"
-      values="0;0;0;390;390;0"
-      keyTimes="0;.42;.46;.75;.88;1"
-      dur="12s" repeatCount="indefinite"/>
-  </rect>
-</clipPath>
-  </defs>
+<!-- BACKGROUND -->
+<rect width="1200" height="540" rx="20" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="538" rx="19" fill="none" stroke="#9b7745" stroke-opacity=".6"/>
 
-  <!-- Background -->
-  <rect width="1200" height="500" rx="20" fill="url(#bg)"/>
-  <g stroke="#B58A4C" opacity=".08" stroke-width="1">
-    <path d="M0 65H1200 M0 110H1200 M0 155H1200 M0 200H1200 M0 245H1200 M0 290H1200 M0 335H1200 M0 380H1200 M0 425H1200"/>
-    <path d="M60 0V500 M120 0V500 M180 0V500 M240 0V500 M300 0V500"/>
+<!-- HEADER -->
+<text x="32" y="38" class="small">ORACLE DATABASE ENVIRONMENT / AUTOMATED SQL EXECUTION</text>
+<text x="32" y="75" font-family="Arial" font-size="28" font-weight="bold" fill="url(#gold)">DATABASE COMMAND CENTER</text>
+<rect x="965" y="25" width="202" height="34" rx="17" fill="#292116" stroke="#a77b40"/>
+<circle cx="986" cy="42" r="5" fill="#a4c795" class="pulse" filter="url(#glow)"/>
+<text x="1001" y="46" class="small">DATABASE ONLINE</text>
+<path d="M30 95H1170" stroke="url(#gold)" opacity=".65"/>
+
+<!-- LEFT SCHEMA -->
+<rect x="30" y="112" width="250" height="400" rx="11" class="panel"/>
+<rect x="30" y="112" width="250" height="42" rx="11" fill="#292116"/>
+<text x="49" y="138" class="heading" font-size="14">DATABASE SCHEMA</text>
+<text x="49" y="177" class="small">AVAILABLE TABLES</text>
+
+<g font-family="Consolas,monospace" font-size="12" fill="#e8d5b0">
+  <text x="55" y="213">▤  EMPLOYEE</text>
+  <text x="55" y="251">▤  DEPARTMENT</text>
+  <text x="55" y="289">▤  ATTENDANCE</text>
+  <text x="55" y="327">▤  PRODUCTION</text>
+  <text x="55" y="365">▤  INVENTORY</text>
+  <text x="55" y="403">▤  SALES</text>
+</g>
+<g fill="#d5ad69">
+  <circle cx="43" cy="208" r="3"/>
+  <circle cx="43" cy="246" r="3"/>
+  <circle cx="43" cy="284" r="3"/>
+  <circle cx="43" cy="322" r="3"/>
+  <circle cx="43" cy="360" r="3"/>
+  <circle cx="43" cy="398" r="3"/>
+</g>
+<path d="M48 432H260" stroke="#6e5635"/>
+<text x="49" y="458" class="small">SCHEMA CONNECTION</text>
+<text x="49" y="481" class="body green">● ACTIVE SESSION</text>
+<text x="49" y="499" class="small">READ-ONLY SQL ACCESS</text>
+
+<!-- ONE SINGLE SQL WORKSHEET -->
+<rect x="300" y="112" width="870" height="400" rx="11" class="panel"/>
+<rect x="300" y="112" width="870" height="42" rx="11" fill="#292116"/>
+<circle cx="322" cy="133" r="4" fill="#c77e63"/>
+<circle cx="337" cy="133" r="4" fill="#d9b86e"/>
+<circle cx="352" cy="133" r="4" fill="#8fa77b"/>
+<text x="375" y="138" class="heading" font-size="14">SQL WORKSHEET</text>
+<text x="1145" y="138" text-anchor="end" class="small">ORACLE SQL / LIVE SIMULATION</text>
+
+<!-- QUERY 1 -->
+<text x="325" y="181" class="small">01</text>
+<text x="375" y="186" class="mono" fill="#d8ae6d">SELECT * FROM EMPLOYEE;</text>
+<text x="375" y="186" class="mono" clip-path="url(#q1clip)">SELECT * FROM EMPLOYEE;</text>
+<text x="325" y="207" class="small">EMPLOYEE RECORD QUERY</text>
+
+<!-- QUERY 2 -->
+<text x="325" y="226" class="small">02</text>
+<text x="375" y="231" class="mono" fill="#d8ae6d">SELECT DEPARTMENT, COUNT(*) FROM EMPLOYEE GROUP BY DEPARTMENT;</text>
+<text x="375" y="231" class="mono" clip-path="url(#q2clip)">SELECT DEPARTMENT, COUNT(*) FROM EMPLOYEE GROUP BY DEPARTMENT;</text>
+<text x="325" y="252" class="small">DEPARTMENT SUMMARY QUERY</text>
+
+<path d="M325 266H1145" stroke="#72552f" opacity=".7"/>
+
+<!-- EXECUTION STATUS -->
+<text x="325" y="286" class="small">QUERY EXECUTION ENGINE</text>
+<rect x="325" y="296" width="820" height="7" rx="4" fill="#352b1d"/>
+<rect x="325" y="296" width="0" height="7" rx="4" fill="url(#gold)">
+  <animate attributeName="width" values="0;0;820;820;0;0" keyTimes="0;.20;.29;.36;.40;1" dur="22s" repeatCount="indefinite"/>
+</rect>
+<rect x="325" y="296" width="0" height="7" rx="4" fill="url(#gold)">
+  <animate attributeName="width" values="0;0;0;820;820;0" keyTimes="0;.60;.64;.69;.78;1" dur="22s" repeatCount="indefinite"/>
+</rect>
+
+<g opacity="1">
+  <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.18;.20;.38;1" dur="22s" repeatCount="indefinite"/>
+  <text x="325" y="324" class="small goldtext">EXECUTING QUERY 01 / FETCHING EMPLOYEE RECORDS...</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.61;.78;1" dur="22s" repeatCount="indefinite"/>
+  <text x="325" y="324" class="small goldtext">EXECUTING QUERY 02 / GROUPING DEPARTMENT RECORDS...</text>
+</g>
+
+<!-- SINGLE RESULTS TABLE -->
+<path d="M325 340H1145" stroke="#72552f" opacity=".7"/>
+<text x="325" y="365" class="heading" font-size="14">QUERY OUTPUT</text>
+<text x="1145" y="365" text-anchor="end" class="small">RESULT GRID / SAMPLE DATA</text>
+
+<!-- EMPLOYEE RESULT -->
+<g opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.30;.34;.55;.58;1" dur="22s" repeatCount="indefinite"/>
+  <text x="340" y="395" class="small">EMP_ID</text>
+  <text x="465" y="395" class="small">EMPLOYEE NAME</text>
+  <text x="660" y="395" class="small">DEPARTMENT</text>
+  <text x="865" y="395" class="small">DESIGNATION</text>
+  <path d="M325 403H1145" stroke="#72552f"/>
+  <g class="body">
+    <text x="340" y="425">1001</text><text x="465" y="425">ALI</text><text x="660" y="425">IT</text><text x="865" y="425">DEVELOPER</text>
+    <text x="340" y="448">1002</text><text x="465" y="448">AHMED</text><text x="660" y="448">HR</text><text x="865" y="448">MANAGER</text>
+    <text x="340" y="471">1003</text><text x="465" y="471">SARA</text><text x="660" y="471">FINANCE</text><text x="865" y="471">ACCOUNTANT</text>
   </g>
+  <text x="1090" y="495" class="small green">3 ROWS</text>
+</g>
 
-  <!-- Header -->
-  <text x="35" y="43" fill="#E8C88C" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="3">DATABASE COMMAND CENTER</text>
-  <text x="35" y="67" fill="#93816A" font-family="monospace" font-size="11" letter-spacing="2">ORACLE DATABASE ENVIRONMENT // LIVE SYSTEM MONITOR</text>
-
-  <rect x="970" y="24" width="190" height="34" rx="17" fill="#282116" stroke="#A77B40"/>
-  <circle cx="991" cy="41" r="5" fill="#9FC58D">
-    <animate attributeName="opacity" values="1;.3;1" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <text x="1006" y="45" fill="#E8D5B0" font-family="monospace" font-size="11">DATABASE ONLINE</text>
-  <path d="M30 83H1170" stroke="url(#gold)" opacity=".65"/>
-
-  <!-- Left: Schema explorer -->
-  <rect x="30" y="103" width="290" height="345" rx="12" fill="url(#panel)" stroke="#85643A"/>
-  <rect x="30" y="103" width="290" height="39" rx="12" fill="#292116"/>
-  <text x="49" y="128" fill="#E4C58D" font-family="monospace" font-size="13" font-weight="bold">DATABASE SCHEMA</text>
-  <text x="49" y="165" fill="#B89B6B" font-family="monospace" font-size="11">▼ TABLES (06)</text>
-
-  <g font-family="monospace" font-size="12">
-    <text x="58" y="195" fill="#E9D3AA">▤ EMPLOYEE</text>
-    <text x="245" y="195" fill="#A28B65" font-size="10">144</text>
-    <text x="58" y="233" fill="#E9D3AA">▤ DEPARTMENT</text>
-    <text x="245" y="233" fill="#A28B65" font-size="10">12</text>
-    <text x="58" y="271" fill="#E9D3AA">▤ ATTENDANCE</text>
-    <text x="245" y="271" fill="#A28B65" font-size="10">520</text>
-    <text x="58" y="309" fill="#E9D3AA">▤ PRODUCTION</text>
-    <text x="245" y="309" fill="#A28B65" font-size="10">890</text>
-    <text x="58" y="347" fill="#E9D3AA">▤ INVENTORY</text>
-    <text x="245" y="347" fill="#A28B65" font-size="10">230</text>
-    <text x="58" y="385" fill="#E9D3AA">▤ SALES</text>
-    <text x="245" y="385" fill="#A28B65" font-size="10">310</text>
+<!-- DEPARTMENT RESULT -->
+<g opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.79;.83;.98;.99;1" dur="22s" repeatCount="indefinite"/>
+  <text x="340" y="395" class="small">DEPARTMENT</text>
+  <text x="660" y="395" class="small">EMPLOYEE COUNT</text>
+  <text x="865" y="395" class="small">RESULT STATUS</text>
+  <path d="M325 403H1145" stroke="#72552f"/>
+  <g class="body">
+    <text x="340" y="425">IT</text><text x="660" y="425">24</text><text x="865" y="425" class="green">GROUPED</text>
+    <text x="340" y="448">HR</text><text x="660" y="448">18</text><text x="865" y="448" class="green">GROUPED</text>
+    <text x="340" y="471">FINANCE</text><text x="660" y="471">12</text><text x="865" y="471" class="green">GROUPED</text>
   </g>
+  <text x="1090" y="495" class="small green">3 GROUPS</text>
+</g>
 
-  <g fill="#D5AD69">
-    <circle cx="45" cy="190" r="3"/>
-    <circle cx="45" cy="228" r="3"/>
-    <circle cx="45" cy="266" r="3"/>
-    <circle cx="45" cy="304" r="3"/>
-    <circle cx="45" cy="342" r="3"/>
-    <circle cx="45" cy="380" r="3"/>
-  </g>
-  <path d="M48 410H300" stroke="#6E5635" opacity=".6"/>
-  <text x="49" y="431" fill="#9C8869" font-family="monospace" font-size="10">SCHEMA CONNECTION: ACTIVE</text>
+<!-- WAITING STATE -->
+<g opacity="1">
+  <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.27;.30;.98;1" dur="22s" repeatCount="indefinite"/>
+  <text x="340" y="425" class="body muted">Waiting for SQL execution...</text>
+  <circle cx="342" cy="451" r="4" fill="#d6ad6b" class="pulse"/>
+  <text x="357" y="455" class="small">PREPARING RESULT GRID</text>
+</g>
 
-  <!-- Center: SQL editor -->
-  <rect x="340" y="103" width="535" height="345" rx="12" fill="#111315" stroke="#A17B46"/>
-  <rect x="340" y="103" width="535" height="39" rx="12" fill="#292116"/>
-  <circle cx="360" cy="122" r="4" fill="#C77E63"/>
-  <circle cx="375" cy="122" r="4" fill="#D9B86E"/>
-  <circle cx="390" cy="122" r="4" fill="#8FA77B"/>
-  <text x="415" y="127" fill="#E2C48D" font-family="monospace" font-size="12">SQL WORKSHEET</text>
-
-  <text x="360" y="174" fill="#8B7657" font-family="monospace" font-size="12">01</text>
-  <text x="390" y="174" fill="#D5B77E" font-family="monospace" font-size="14">SELECT * FROM EMPLOYEE;</text>
-
-  <text x="360" y="218" fill="#8B7657" font-family="monospace" font-size="12">02</text>
-  <text x="390" y="218" fill="#E4D0A6" font-family="monospace" font-size="14" clip-path="url(#queryClip)">SELECT DEPARTMENT, COUNT(*)</text>
-
-  <text x="360" y="262" fill="#8B7657" font-family="monospace" font-size="12">03</text>
-  <text x="390" y="262" fill="#D5B77E" font-family="monospace" font-size="14" clip-path="url(#queryClip2)">FROM EMPLOYEE GROUP BY DEPT;</text>
-
-  <path d="M360 286H850" stroke="#5F4A2D" opacity=".7"/>
-  <text x="360" y="314" fill="#A58C64" font-family="monospace" font-size="11">EXECUTION ENGINE</text>
-
-  <rect x="360" y="329" width="475" height="8" rx="4" fill="#332A1D"/>
-  <rect x="360" y="329" width="0" height="8" rx="4" fill="url(#gold)">
-    <animate attributeName="width" values="0;0;380;475;475;0" keyTimes="0;.15;.38;.5;.85;1" dur="12s" repeatCount="indefinite"/>
-  </rect>
-
-  <text x="360" y="370" fill="#A8C58D" font-family="monospace" font-size="12">QUERY STATUS: READY</text>
-  <circle cx="813" cy="366" r="5" fill="#A8C58D">
-    <animate attributeName="opacity" values="1;.25;1" dur="1s" repeatCount="indefinite"/>
-  </circle>
-  <text x="360" y="405" fill="#8D7B61" font-family="monospace" font-size="10">READ-ONLY SQL SESSION</text>
-
-  <!-- Right: Results -->
-  <rect x="895" y="103" width="275" height="210" rx="12" fill="url(#panel)" stroke="#85643A"/>
-  <rect x="895" y="103" width="275" height="39" rx="12" fill="#292116"/>
-  <text x="914" y="128" fill="#E4C58D" font-family="monospace" font-size="12">QUERY RESULTS</text>
-
-  <text x="914" y="169" fill="#A58A5F" font-family="monospace" font-size="10">EMP_ID</text>
-  <text x="1000" y="169" fill="#A58A5F" font-family="monospace" font-size="10">NAME</text>
-  <text x="1090" y="169" fill="#A58A5F" font-family="monospace" font-size="10">DEPT</text>
-  <path d="M910 178H1155" stroke="#80623A" opacity=".7"/>
-
-  <g font-family="monospace" font-size="11" fill="#E6D4B3">
-    <text x="914" y="200">1001</text><text x="1000" y="200">ALI</text><text x="1090" y="200">IT</text>
-    <text x="914" y="225">1002</text><text x="1000" y="225">AHMED</text><text x="1090" y="225">HR</text>
-    <text x="914" y="250">1003</text><text x="1000" y="250">SARA</text><text x="1090" y="250">FIN</text>
-  </g>
-  <path d="M910 261H1155" stroke="#80623A" opacity=".5"/>
-  <text x="914" y="287" fill="#A8C58D" font-family="monospace" font-size="10">3 ROWS DISPLAYED</text>
-
-  <!-- Right: Activity -->
-  <rect x="895" y="329" width="275" height="119" rx="12" fill="#171612" stroke="#85643A"/>
-  <text x="914" y="354" fill="#E4C58D" font-family="monospace" font-size="12">SYSTEM ACTIVITY</text>
-  <text x="914" y="380" fill="#BCA77F" font-family="monospace" font-size="11">CPU</text>
-  <rect x="970" y="370" width="160" height="7" rx="3" fill="#3A3021"/>
-  <rect x="970" y="370" width="75" height="7" rx="3" fill="url(#gold)">
-    <animate attributeName="width" values="75;125;90;75" dur="5s" repeatCount="indefinite"/>
-  </rect>
-  <text x="914" y="410" fill="#BCA77F" font-family="monospace" font-size="11">DB LINK</text>
-  <text x="1030" y="410" fill="#A8C58D" font-family="monospace" font-size="11">CONNECTED</text>
-  <circle cx="1145" cy="406" r="4" fill="#A8C58D">
-    <animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/>
-  </circle>
-
-  <!-- Footer -->
-  <path d="M30 468H1170" stroke="url(#gold)" opacity=".55"/>
-  <text x="35" y="488" fill="#BDA071" font-family="monospace" font-size="11" letter-spacing="1.5">ORACLE DATABASE ENGINEERING • SQL • PL/SQL • ENTERPRISE SYSTEMS</text>
-  <text x="1000" y="488" fill="#9C8869" font-family="monospace" font-size="10">SYSTEM // 001</text>
+<!-- FOOTER -->
+<path d="M30 526H1170" stroke="url(#gold)" opacity=".5"/>
+<text x="32" y="536" class="small">ORACLE DATABASE • SQL • PL/SQL • ENTERPRISE SYSTEMS</text>
+<text x="1165" y="536" text-anchor="end" class="small">SYSTEM // 001</text>
 </svg>
