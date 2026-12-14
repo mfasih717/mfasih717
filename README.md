@@ -6,4 +6,4 @@
 
 ---
 
-![Animated AI Agent Command Center](./ai-agent-command-center.svg?v=1)
+![Animated AI Agent Command Center](https://raw.githubusercontent.com/mfasih717/mfasih717/main/ai-agent-command-center.svg?v=2)
