@@ -33,7 +33,7 @@
     <clipPath id="line1"><rect x="355" y="198" width="0" height="34"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.096;0.92;0.94;1" dur="12.5s" begin="0s" repeatCount="indefinite"/></rect></clipPath>
     <clipPath id="line2"><rect x="355" y="242" width="0" height="34"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.096;0.92;0.94;1" dur="12.5s" begin="1.5s" repeatCount="indefinite"/></rect></clipPath>
     <clipPath id="line3"><rect x="355" y="286" width="0" height="34"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.096;0.92;0.94;1" dur="12.5s" begin="3s" repeatCount="indefinite"/></rect></clipPath>
-    <clipPath id="line4"><rect x="355" y="330" width="0" height="34"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.096;0.92;0.94;1" dur="12.5s" begin="4.5s" repeatCount="indefinite"/></rect></rect></clipPath>
+    <clipPath id="line4"><rect x="355" y="330" width="0" height="34"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.096;0.92;0.94;1" dur="12.5s" begin="4.5s" repeatCount="indefinite"/></rect></clipPath>
 
     <style>
       .heading{font-family:Arial,sans-serif;font-size:17px;font-weight:bold;letter-spacing:2px;fill:#e9c98e}
